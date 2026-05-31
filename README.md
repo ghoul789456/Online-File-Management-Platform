@@ -26,10 +26,10 @@
 - Node.js >= 18
 - PostgreSQL（本地安装或远程均可）
 
-### 1. 解压项目
+### 1. 克隆项目
 
 ```bash
-# 解压你拿到压缩包后
+git clone <你的仓库地址>
 cd file-manager
 ```
 
