@@ -1,0 +1,96 @@
+/**
+ * 目录树样式
+ * VSCode 风格的树形控件
+ */
+
+.tree {
+  user-select: none;
+}
+
+.empty {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.nodeContainer {
+  /* 容器 */
+}
+
+/* 节点行 */
+.node {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+  font-size: 13px;
+}
+
+.node:hover {
+  background: var(--bg-hover);
+}
+
+.node.active {
+  background: var(--bg-surface);
+  color: var(--accent-blue);
+}
+
+/* 拖拽放置高亮 */
+.node.dragOver {
+  background: rgba(137, 180, 250, 0.15);
+  border: 1px dashed var(--accent-blue);
+  border-radius: var(--radius-sm);
+}
+
+/* 展开/折叠按钮 */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+  border-radius: var(--radius-sm);
+}
+
+.toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.toggle.hidden {
+  visibility: hidden;
+}
+
+.toggle.expanded {
+  transform: rotate(0deg);
+}
+
+/* 文件夹图标 */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent-yellow);
+}
+
+/* 文件夹名称 */
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 子节点 */
+.children {
+  /* 子节点通过 paddingLeft 缩进 */
+}

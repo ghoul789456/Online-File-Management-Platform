@@ -1,0 +1,69 @@
+// Prisma Schema - File Management System
+// Prisma v7 + PostgreSQL 适配器模式
+
+generator client {
+  // Prisma v7: 需要显式指定 output（相对于 schema 目录）
+  // 路径同时兼容 src/ 源码和 dist/ 编译产物
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+// Prisma v7: datasource 不需要 url
+// 运行时通过 PrismaPg 适配器传入连接
+// 连接地址在 prisma.config.ts 中给 CLI 命令使用
+datasource db {
+  provider = "postgresql"
+}
+
+// ===== 用户模型 =====
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  folders Folder[]
+  files   File[]
+
+  @@map("users")
+}
+
+// ===== 文件夹模型（自关联实现多级目录） =====
+model Folder {
+  id        Int      @id @default(autoincrement())
+  name      String
+  parentId  Int?     @map("parent_id")
+  userId    Int      @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  parent   Folder?  @relation("FolderTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children Folder[] @relation("FolderTree")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  files File[]
+
+  @@index([userId])
+  @@index([parentId])
+  @@map("folders")
+}
+
+// ===== 文件模型 =====
+model File {
+  id        Int      @id @default(autoincrement())
+  name      String
+  type      String
+  size      Int      @default(0)
+  content   String?
+  folderId  Int?     @map("folder_id")
+  userId    Int      @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  folder Folder? @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([folderId])
+  @@index([name])
+  @@map("files")
+}

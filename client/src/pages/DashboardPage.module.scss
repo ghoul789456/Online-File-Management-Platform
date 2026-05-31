@@ -1,0 +1,48 @@
+/**
+ * 在线文档管理平台 - 首页布局
+ * 默认两栏：目录树 | 文件列表
+ * 打开文件后三栏：目录树 | 文件列表 | 编辑器
+ */
+
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+/* === 中间文件面板 === */
+.filePanel {
+  /* 编辑器未打开时占据全部剩余空间 */
+  flex: 1;
+  min-width: 360px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.fileList {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md);
+}
+
+/* === 右侧编辑器面板 === */
+.editorPanel {
+  /* 打开后占 50% */
+  width: 50%;
+  min-width: 400px;
+  max-width: 60%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1e1e1e;
+  border-left: 1px solid var(--border-color);
+  animation: fadeIn var(--transition-fast) ease;
+}
+
+/* 编辑器打开时，文件面板最大宽度限制 */
+.editorOpen .filePanel {
+  max-width: 50%;
+}
